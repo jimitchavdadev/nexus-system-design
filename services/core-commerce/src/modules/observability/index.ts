@@ -1,0 +1,1 @@
+export { registerObservabilityRoutes } from './routes/obs.routes.js';

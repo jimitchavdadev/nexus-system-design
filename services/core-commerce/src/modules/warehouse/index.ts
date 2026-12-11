@@ -1,0 +1,1 @@
+export { registerWarehouseRoutes } from './routes/warehouse.routes.js';

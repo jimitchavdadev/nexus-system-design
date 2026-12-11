@@ -1,0 +1,16 @@
+{
+  "name": "@nexus/sims",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./multi-region": { "types": "./multi-region/three-region-sim.ts", "default": "./multi-region/three-region-sim.ts" },
+    "./traffic": { "types": "./traffic/spike-simulator.ts", "default": "./traffic/spike-simulator.ts" },
+    "./replication": { "types": "./replication/consistent-hash-sharding.ts", "default": "./replication/consistent-hash-sharding.ts" }
+  },
+  "dependencies": {
+    "@nexus/labs": "workspace:*",
+    "@nexus/resilience": "workspace:*"
+  },
+  "scripts": { "typecheck": "tsc --noEmit" }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@nexus/core-commerce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "seed": "tsx src/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@nexus/db": "workspace:*",
+    "@nexus/labs": "workspace:*",
+    "@nexus/observability": "workspace:*",
+    "@nexus/resilience": "workspace:*",
+    "@nexus/shared-types": "workspace:*",
+    "@nexus/sims": "workspace:*",
+    "fastify": "^5.3.0",
+    "pg": "^8.16.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0"
+  }
+}

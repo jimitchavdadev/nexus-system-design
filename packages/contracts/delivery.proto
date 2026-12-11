@@ -1,0 +1,30 @@
+syntax = "proto3";
+package nexus.delivery.v1;
+
+message CourierCandidate {
+  string id = 1;
+  double lat = 2;
+  double lng = 3;
+  int32 active_load = 4;
+  double rating = 5;
+  bool available = 6;
+}
+
+message MatchRequest {
+  string order_id = 1;
+  double pickup_lat = 2;
+  double pickup_lng = 3;
+  int32 priority = 4;
+  repeated CourierCandidate candidates = 5;
+}
+
+message MatchResponse {
+  string courier_id = 1;
+  double distance_km = 2;
+  int32 eta_minutes = 3;
+  double score = 4;
+}
+
+service DeliveryMatcher {
+  rpc AssignCourier(MatchRequest) returns (MatchResponse);
+}

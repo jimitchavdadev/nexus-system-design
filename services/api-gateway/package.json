@@ -1,0 +1,20 @@
+{
+  "name": "@nexus/api-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@nexus/cache": "workspace:*",
+    "@nexus/observability": "workspace:*",
+    "@nexus/resilience": "workspace:*",
+    "@nexus/shared-types": "workspace:*",
+    "fastify": "^5.3.0"
+  }
+}

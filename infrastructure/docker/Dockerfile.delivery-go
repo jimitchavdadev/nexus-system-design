@@ -1,0 +1,10 @@
+FROM golang:1.24-alpine AS builder
+WORKDIR /src
+COPY services/delivery-go/ ./
+RUN go build -o /delivery-go .
+
+FROM alpine:3.21
+LABEL com.nexus.project="true"
+COPY --from=builder /delivery-go /usr/local/bin/delivery-go
+EXPOSE 8104
+CMD ["/usr/local/bin/delivery-go"]

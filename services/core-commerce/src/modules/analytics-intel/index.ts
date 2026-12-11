@@ -1,0 +1,1 @@
+export { registerAnalyticsIntelRoutes } from './routes/intel.routes.js';

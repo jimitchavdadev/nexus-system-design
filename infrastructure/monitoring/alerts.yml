@@ -1,0 +1,17 @@
+groups:
+  - name: nexus-slo-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: rate(nexus_http_errors_total[1m]) / clamp_min(rate(nexus_http_requests_total[1m]), 1) > 0.01
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: 'NEXUS error budget burn > 1%'
+      - alert: HighTailLatency
+        expr: nexus_http_latency_p99_ms > 350
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'NEXUS P99 latency exceeded 350ms budget'

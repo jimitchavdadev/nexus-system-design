@@ -1,0 +1,21 @@
+{
+  "name": "@nexus/labs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./raft": { "types": "./consensus/raft-cluster.ts", "default": "./consensus/raft-cluster.ts" },
+    "./election": { "types": "./consensus/leader-election.ts", "default": "./consensus/leader-election.ts" },
+    "./crdt": { "types": "./distributed-systems/crdt.ts", "default": "./distributed-systems/crdt.ts" },
+    "./quorum": { "types": "./distributed-systems/quorum-kv.ts", "default": "./distributed-systems/quorum-kv.ts" },
+    "./lsm": { "types": "./storage-engines/lsm-wal.ts", "default": "./storage-engines/lsm-wal.ts" },
+    "./erasure": { "types": "./storage-engines/erasure-coding.ts", "default": "./storage-engines/erasure-coding.ts" },
+    "./algos": { "types": "./algorithms/distributed-algos.ts", "default": "./algorithms/distributed-algos.ts" }
+  },
+  "dependencies": {
+    "@nexus/cache": "workspace:*",
+    "@nexus/resilience": "workspace:*",
+    "@nexus/shared-types": "workspace:*"
+  },
+  "scripts": { "typecheck": "tsc --noEmit" }
+}

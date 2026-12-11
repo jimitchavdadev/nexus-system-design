@@ -1,0 +1,1 @@
+export { registerLabRoutes } from './routes/lab.routes.js';

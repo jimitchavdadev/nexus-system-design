@@ -1,0 +1,83 @@
+networks:
+  nexus_internal:
+    driver: bridge
+    internal: true
+    labels:
+      com.nexus.project: "true"
+  nexus_edge:
+    driver: bridge
+    labels:
+      com.nexus.project: "true"
+
+volumes:
+  nexus_pg_data:
+    labels:
+      com.nexus.project: "true"
+  nexus_redis_data:
+    labels:
+      com.nexus.project: "true"
+  nexus_redpanda_data:
+    labels:
+      com.nexus.project: "true"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    mem_limit: 384m
+    networks: [nexus_internal]
+    ports: ["127.0.0.1:55432:5432"]
+    environment:
+      POSTGRES_USER: nexus_migrator
+      POSTGRES_PASSWORD: nexus_migrator_dev
+      POSTGRES_DB: nexus_dev
+    volumes: ["nexus_pg_data:/var/lib/postgresql/data"]
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "3" }
+
+  redis:
+    image: redis:7-alpine
+    mem_limit: 128m
+    command: ["redis-server", "--maxmemory", "96mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [nexus_internal]
+    ports: ["127.0.0.1:6380:6379"]
+    volumes: ["nexus_redis_data:/data"]
+
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.3.1
+    mem_limit: 640m
+    command:
+      - redpanda start --smp 1 --memory 512M --overprovisioned
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://127.0.0.1:19092
+    networks: [nexus_internal]
+    ports: ["127.0.0.1:19092:19092"]
+    volumes: ["nexus_redpanda_data:/var/lib/redpanda/data"]
+
+  rabbitmq-lab:
+    profiles: ["lab-rabbitmq"]
+    image: rabbitmq:3.13-management-alpine
+    mem_limit: 384m
+    networks: [nexus_internal]
+    ports: ["127.0.0.1:5673:5672", "127.0.0.1:15673:15672"]
+
+  nginx:
+    image: nginx:1.27-alpine
+    mem_limit: 64m
+    networks: [nexus_edge, nexus_internal]
+    ports: ["127.0.0.1:8088:80"]
+    volumes: ["./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.11.0
+    mem_limit: 64m
+    networks: [nexus_internal]
+    ports: ["127.0.0.1:8474:8474", "127.0.0.1:18474:18474"]
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    mem_limit: 256m
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.size=512MB"]
+    networks: [nexus_internal, nexus_edge]
+    ports: ["127.0.0.1:9095:9090"]
+    volumes: ["./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]

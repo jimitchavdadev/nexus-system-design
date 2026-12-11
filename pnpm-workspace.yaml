@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  - 'services/*'
+  - 'apps/*'
+  - 'laboratories'
+  - 'simulations'
+allowBuilds:
+  esbuild: true
+  '@tailwindcss/oxide': true
